@@ -14,5 +14,19 @@ fn main() {
     }
     assert(codec_protobuf::protobuf_diagnostic(codec_protobuf::parse_message("\x08\xff\xff\xff\xff\xff\xff\xff\xff\xff\x02", 1, out, p)) == "varint overflow" && p == 10);
     assert(codec_protobuf::parse_message("\x0b\x14", 1, out, p) == 4 && p == 1 && out.len == 9);
-    var again: codec_protobuf::Field[>..] = []; assert(codec_protobuf::parse_message(copy, 1, again, p) == 0 && again[5].bits == out[5].bits); print("E2E OK");
+    var again: codec_protobuf::Field[>..] = []; assert(codec_protobuf::parse_message(copy, 1, again, p) == 0 && again[5].bits == out[5].bits);
+    for v in [-1000, -1, 0, 1, 1000] {
+        assert(codec_protobuf::zigzag_decode(codec_protobuf::zigzag_encode(v)) == v);
+    }
+    var msg: u8[>..] = [];
+    assert(codec_protobuf::write_varint_field(1, codec_protobuf::zigzag_encode(-42), msg));
+    assert(codec_protobuf::write_bytes_field(2, "ok", msg));
+    assert(codec_protobuf::write_fixed32_field(3, 0x12345678, msg));
+    assert(codec_protobuf::write_fixed64_field(4, 0x0102030405060708, msg));
+    var parsed: codec_protobuf::Field[>..] = [];
+    assert(codec_protobuf::parse_message(msg, 0, parsed, p) == 0 && parsed.len == 4);
+    assert(codec_protobuf::zigzag_decode(parsed[0].bits) == -42);
+    assert(msg[parsed[1].payload..parsed[1].stop] == "ok");
+    assert(parsed[2].bits == 0x12345678 && parsed[3].bits == 0x0102030405060708);
+    print("E2E OK");
 }

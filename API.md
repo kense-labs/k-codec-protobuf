@@ -3,8 +3,16 @@
 建议导入名为 `codec_protobuf`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-parse_message(input, options) -> Result
-protobuf_diagnostic(error) -> Diagnostic
+parse_message(s: const u8[:], limit: i64, out: Field[>..]&, p: i64&) -> i64
+encode_message(src: const u8[:], fields: const Field[:], out: u8[>..]&) -> bool
+read_uint(s: const u8[:], p: i64&, v: u64&) -> i64
+zigzag_encode(v: i64) -> u64
+zigzag_decode(v: u64) -> i64
+write_varint_field(field_number: i64, value: u64, out: u8[>..]&) -> bool
+write_bytes_field(field_number: i64, data: const u8[:], out: u8[>..]&) -> bool
+write_fixed32_field(field_number: i64, value: u64, out: u8[>..]&) -> bool
+write_fixed64_field(field_number: i64, value: u64, out: u8[>..]&) -> bool
+protobuf_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

@@ -2,6 +2,14 @@
 
 All notable changes to `k-codec-protobuf` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-22
+
+### Added
+- Added `zigzag_encode`, `zigzag_decode`, `write_varint_field`, `write_bytes_field`, `write_fixed32_field`, and `write_fixed64_field`.
+
+### Changed
+- Eliminated temporary `fields` and `groups` heap allocations in `parse_message`, added a single-byte varint fast path in `read_uint`, and unrolled fixed32/fixed64 reads and writes.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification
