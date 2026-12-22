@@ -1,1 +1,15 @@
-{"scope":"按 https://protobuf.dev/programming-guides/encoding/ 读写六类线格式，保留未知字段、重复字段和组边界。返回标签、深度、载荷范围及无符号位值。检查 64 位溢出和组嵌套。重新编码使用最短变长整数。未解释具体模式、打包元素及长度字段中的子消息。","domain":"五个字段编号、八种类型码与九种载荷长度，核对输出位值、读指针和失败不追加。另用 Python protobuf 6.33.6 FileDescriptorProto 与未知字段固定向量逐前缀切分、重编码、重放，并测试空消息、错配组和溢出。","mutant":["<< (8 * i)","<< (7 * i)"]}
+{
+  "scope": "按 https://protobuf.dev/programming-guides/encoding/ 读写六类线格式，保留未知字段、重复字段和组边界。返回标签、深度、载荷范围及无符号位值。检查 64 位溢出和组嵌套。重新编码使用最短变长整数。未解释具体模式、打包元素及长度字段中的子消息。",
+  "domain": "五个字段编号、八种类型码与九种载荷长度，核对输出位值、读指针和失败不追加。另用 Python protobuf 6.33.6 FileDescriptorProto 与未知字段固定向量逐前缀切分、重编码、重放，并测试空消息、错配组和溢出。",
+  "mutant": [
+    "bits = (s[p] as u64) | ((s[p + 1] as u64) << 8)",
+    "bits = (s[p] as u64) | ((s[p + 1] as u64) << 7)"
+  ],
+  "verifiedBounds": {
+    "full": 376,
+    "prefix": 375,
+    "previousFull": 360,
+    "previousSource": "b3189faf6d6749f5f5181bce10d8f3b3c1841b8a",
+    "preservedRowsSha256": "ad074b2c012f7ad87d9ade908ae32fca891b2b48841e05985d9133b870e98bb9"
+  }
+}
